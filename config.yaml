@@ -1,0 +1,128 @@
+# Configuration for Deep Learning Image Classifier Research Project
+
+project:
+  name: "Advanced Multi-Class Image Classification Research"
+  author: "PhD Candidate"
+  seed: 42
+  device: "cuda"  # cuda, cpu, mps
+
+datasets:
+  cifar10:
+    name: "CIFAR-10"
+    num_classes: 10
+    image_size: [32, 32]
+    channels: 3
+    train_split: 0.8
+    val_split: 0.1
+    test_split: 0.1
+
+  mnist:
+    name: "MNIST"
+    num_classes: 10
+    image_size: [28, 28]
+    channels: 1
+    train_split: 0.8
+    val_split: 0.1
+    test_split: 0.1
+
+  custom:
+    name: "Medical-MNIST"
+    num_classes: 6
+    image_size: [64, 64]
+    channels: 3
+    train_split: 0.8
+    val_split: 0.1
+    test_split: 0.1
+
+training:
+  batch_size: 32  # Reduced from 128 to prevent OOM on T4 GPU
+  val_batch_size: 32  # Added for validation - same as training
+  epochs: 15  # Reduced from 30 - you're getting 99%+ by epoch 10-15
+  num_workers: 2  # Added - Colab has 2 CPUs
+  pin_memory: false  # Added - set to false to save GPU memory
+  early_stopping_patience: 999  # Disabled for 15-epoch runs - let models train fully
+  reduce_lr_patience: 2  # Reduced from 5
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  optimizer: "adam"  # adam, sgd, adamw
+  scheduler: "cosine"  # cosine, step, plateau
+  gradient_clip: 1.0
+  gradient_accumulation_steps: 4  # Added - simulates batch_size of 128
+  mixed_precision: true
+
+augmentation:
+  basic:
+    horizontal_flip: 0.5
+    rotation: 15
+    brightness: 0.2
+    contrast: 0.2
+
+  advanced:
+    use_autoaugment: true
+    use_mixup: true
+    mixup_alpha: 0.2
+    use_cutmix: true
+    cutmix_alpha: 1.0
+    use_cutout: true
+    cutout_size: 8
+
+models:
+  custom_cnn:
+    name: "CustomAttentionCNN"
+    base_filters: 64
+    num_blocks: [2, 2, 2, 2]  # Number of residual blocks in each layer
+    use_attention: true
+    use_skip_connections: true
+    dropout: 0.3
+
+  transfer_learning:
+    models:
+      - "resnet50"
+      - "efficientnet_b0"
+      - "vgg16"
+      - "mobilenet_v2"
+    pretrained: true
+    freeze_backbone: false
+    fine_tune_layers: 20
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1"
+    - "auc_roc"
+    - "confusion_matrix"
+
+  cross_validation_folds: 5
+  test_time_augmentation: true
+  tta_iterations: 5
+
+  interpretability:
+    use_gradcam: true
+    use_shap: true
+    use_integrated_gradients: true
+    num_samples_visualize: 20
+
+hyperparameter_tuning:
+  enabled: true
+  method: "optuna"  # optuna, ray, grid, random
+  n_trials: 50
+  parameters:
+    learning_rate: [0.0001, 0.01]
+    batch_size: [32, 64, 128, 256]
+    dropout: [0.1, 0.5]
+    weight_decay: [0.00001, 0.001]
+
+experiment_tracking:
+  use_mlflow: true
+  use_wandb: true
+  wandb_project: "image-classifier-research"
+  log_frequency: 10
+
+deployment:
+  model_format: "onnx"  # onnx, torchscript, savedmodel
+  api_port: 8000
+  max_batch_size: 32
+  enable_caching: true
+  docker_image: "image-classifier:latest"

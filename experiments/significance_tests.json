@@ -1,0 +1,126 @@
+{
+  "cifar10": {
+    "custom_vs_efficientnet_b0": {
+      "mean_diff": -0.20563333333333345,
+      "t_statistic": -11.63035186577173,
+      "p_value": 0.0003123724895911579,
+      "significant": true
+    },
+    "custom_vs_mobilenet_v2": {
+      "mean_diff": -0.17936666666666667,
+      "t_statistic": -10.082756424819175,
+      "p_value": 0.0005443497342097656,
+      "significant": true
+    },
+    "custom_vs_resnet50": {
+      "mean_diff": -0.20353333333333323,
+      "t_statistic": -10.543331472693778,
+      "p_value": 0.0004577547075287317,
+      "significant": true
+    },
+    "custom_vs_vgg16": {
+      "mean_diff": -0.10429999999999995,
+      "t_statistic": -5.866013492530588,
+      "p_value": 0.004216932526933824,
+      "significant": true
+    },
+    "efficientnet_b0_vs_mobilenet_v2": {
+      "mean_diff": 0.02626666666666677,
+      "t_statistic": 11.83658283208438,
+      "p_value": 0.00029164744982357603,
+      "significant": true
+    },
+    "efficientnet_b0_vs_resnet50": {
+      "mean_diff": 0.002100000000000213,
+      "t_statistic": 0.26860848476478766,
+      "p_value": 0.801515534621165,
+      "significant": false
+    },
+    "efficientnet_b0_vs_vgg16": {
+      "mean_diff": 0.1013333333333335,
+      "t_statistic": 47.23550212023213,
+      "p_value": 1.2016571453791e-06,
+      "significant": true
+    },
+    "mobilenet_v2_vs_resnet50": {
+      "mean_diff": -0.02416666666666656,
+      "t_statistic": -2.9980186115291505,
+      "p_value": 0.0400200982967233,
+      "significant": true
+    },
+    "mobilenet_v2_vs_vgg16": {
+      "mean_diff": 0.07506666666666673,
+      "t_statistic": 25.8118419014155,
+      "p_value": 1.3382648290631318e-05,
+      "significant": true
+    },
+    "resnet50_vs_vgg16": {
+      "mean_diff": 0.09923333333333328,
+      "t_statistic": 12.341122296452737,
+      "p_value": 0.0002477181093801134,
+      "significant": true
+    }
+  },
+  "mnist": {
+    "custom_vs_efficientnet_b0": {
+      "mean_diff": 0.0012999999999998568,
+      "t_statistic": 1.4221836671043124,
+      "p_value": 0.22804061524627067,
+      "significant": false
+    },
+    "custom_vs_mobilenet_v2": {
+      "mean_diff": 0.0015333333333332755,
+      "t_statistic": 2.483766536917762,
+      "p_value": 0.0679363693682895,
+      "significant": false
+    },
+    "custom_vs_resnet50": {
+      "mean_diff": 0.0014333333333331755,
+      "t_statistic": 1.7628281326350195,
+      "p_value": 0.15271195461657025,
+      "significant": false
+    },
+    "custom_vs_vgg16": {
+      "mean_diff": 0.00046666666666661527,
+      "t_statistic": 0.64993368361961,
+      "p_value": 0.5511737334572084,
+      "significant": false
+    },
+    "efficientnet_b0_vs_mobilenet_v2": {
+      "mean_diff": 0.00023333333333341866,
+      "t_statistic": 0.26401000024174537,
+      "p_value": 0.8048161428269612,
+      "significant": false
+    },
+    "efficientnet_b0_vs_resnet50": {
+      "mean_diff": 0.00013333333333331865,
+      "t_statistic": 0.1294369603380995,
+      "p_value": 0.903259636427052,
+      "significant": false
+    },
+    "efficientnet_b0_vs_vgg16": {
+      "mean_diff": -0.0008333333333332416,
+      "t_statistic": -0.8709162678644118,
+      "p_value": 0.4329492057097841,
+      "significant": false
+    },
+    "mobilenet_v2_vs_resnet50": {
+      "mean_diff": -0.00010000000000010001,
+      "t_statistic": -0.1283881477534035,
+      "p_value": 0.9040381347141133,
+      "significant": false
+    },
+    "mobilenet_v2_vs_vgg16": {
+      "mean_diff": -0.0010666666666666602,
+      "t_statistic": -1.5708182197561962,
+      "p_value": 0.19131764298110876,
+      "significant": false
+    },
+    "resnet50_vs_vgg16": {
+      "mean_diff": -0.0009666666666665602,
+      "t_statistic": -1.1228844843602983,
+      "p_value": 0.3243256778426783,
+      "significant": false
+    }
+  }
+}
